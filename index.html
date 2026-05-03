@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meaning Engine — Construct & Analyze Meaning | 意义引擎</title>
+<meta name="description" content="Meaning is not given — it is constructed. Build a narrative, map your values, detect recurring themes, score coherence, and view your life through three lenses. Bilingual EN / 中文.">
+<meta name="keywords" content="meaning engine, life narrative, core values, pattern detection, coherence, narrative identity, 意义引擎, 人生叙事, 核心价值">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://meaning.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://meaning.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://meaning.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://meaning.psyverse.fun/">
+<meta property="og:title" content="Meaning Engine — Construct & Analyze Meaning">
+<meta property="og:description" content="Five modules to turn 'why things matter' into something you can see.">
+<meta property="og:url" content="https://meaning.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meaning Engine">
+<meta name="twitter:description" content="Meaning is constructed. Construct it deliberately.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1a1410">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meaning Engine","alternateName":"意义引擎","description":"A system to construct and analyze meaning.","url":"https://meaning.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1410'/><path d='M8 22 Q12 8 16 16 Q20 24 24 10' fill='none' stroke='%23d4985f' stroke-width='2' stroke-linecap='round'/><circle cx='8' cy='22' r='2' fill='%23d4985f'/><circle cx='24' cy='10' r='2' fill='%23eedfb6'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<style>
+:root{
+  --ink:#1a1410; --ink-2:#231b16; --ink-3:#2c241d; --rim:#3b3025;
+  --paper:#eedfb6; --paper-2:rgba(238,223,182,.65); --paper-3:rgba(238,223,182,.35);
+  --line:rgba(238,223,182,.13); --line-strong:rgba(238,223,182,.28);
+  --terracotta:#d4985f;   /* signature warm */
+  --olive:#a4b465;        /* values */
+  --rust:#c46c5a;         /* themes */
+  --wine:#8a4a5a;         /* depth */
+  --sand:#e0c890;         /* light */
+  --display:'EB Garamond',serif;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);color:var(--paper);
+  font-family:var(--display);font-size:1.05rem;line-height:1.7;-webkit-font-smoothing:antialiased;
+  min-height:100vh;overflow-x:hidden;
+}
+body.zh{font-family:'Noto Serif SC',serif;}
+body.zh .display{font-family:'Noto Serif SC',serif;}
+.display{font-family:var(--display);letter-spacing:-.012em;}
+.mono{font-family:var(--mono);}
+.sans{font-family:var(--sans);}
+a{color:var(--terracotta);text-decoration:none;}
+a:hover{color:var(--sand);}
+
+.bg{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 22% 18%,rgba(212,152,95,.06) 0%,transparent 45%),
+    radial-gradient(circle at 78% 82%,rgba(196,108,90,.05) 0%,transparent 45%),
+    var(--ink);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23eedfb6' opacity='.012'/%3E%3C/svg%3E");}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(26,20,16,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1320px;margin:0 auto;padding:14px 32px;
+  display:flex;align-items:center;gap:20px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;}
+.brand-mark{width:36px;height:36px;border-radius:50%;
+  background:var(--ink-2);border:1px solid var(--line-strong);position:relative;
+  display:grid;place-items:center;overflow:hidden;}
+.brand-mark::after{content:"";width:18px;height:1.5px;background:var(--terracotta);position:absolute;}
+.brand-mark::before{content:"";width:1.5px;height:18px;background:var(--terracotta);position:absolute;}
+.brand-text{font-family:var(--display);font-size:1.32rem;font-weight:500;letter-spacing:-.005em;}
+.nav-links{display:flex;gap:22px;margin-left:auto;}
+.nav-links a{color:var(--paper-2);font-size:.82rem;font-weight:500;
+  transition:color .15s;font-family:var(--mono);text-transform:lowercase;}
+.nav-links a:hover{color:var(--terracotta);}
+.lang-btn{padding:6px 14px;border:1px solid var(--line-strong);background:transparent;
+  color:var(--paper);border-radius:0;font-family:var(--mono);font-size:.78rem;cursor:pointer;
+  transition:all .15s;letter-spacing:.06em;}
+.lang-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+@media(max-width:880px){.nav-links{display:none;}}
+
+section{padding:110px 32px;position:relative;}
+.wrap{max-width:1320px;margin:0 auto;}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;
+  color:var(--terracotta);letter-spacing:.22em;text-transform:uppercase;
+  padding:5px 0 5px 18px;border-left:2px solid var(--terracotta);
+  margin-bottom:24px;}
+h1{font-family:var(--display);font-size:clamp(2.8rem,7vw,6rem);
+  line-height:1;letter-spacing:-.025em;margin-bottom:24px;font-weight:500;}
+h1 .it{font-style:italic;color:var(--terracotta);}
+h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.6rem);
+  line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;font-weight:500;}
+h3{font-family:var(--display);font-size:1.6rem;font-weight:500;margin-bottom:8px;}
+h4{font-family:var(--mono);font-size:.74rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);
+  margin-bottom:14px;}
+.lede{font-size:1.18rem;color:var(--paper-2);max-width:760px;line-height:1.7;font-style:italic;}
+.lede em{color:var(--sand);}
+.section-head{margin-bottom:48px;max-width:840px;}
+
+/* HERO */
+.hero{padding:170px 32px 80px;}
+.hero h1{max-width:1100px;}
+.hero .lede{margin-bottom:36px;font-size:1.32rem;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:13px 26px;border-radius:0;font-family:var(--mono);font-size:.82rem;
+  font-weight:500;cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;letter-spacing:.04em;}
+.btn-pri{background:var(--terracotta);color:var(--ink);}
+.btn-pri:hover{background:var(--sand);}
+.btn-sec{background:transparent;border-color:var(--line-strong);color:var(--paper);}
+.btn-sec:hover{border-color:var(--terracotta);color:var(--terracotta);}
+
+.aphorism{margin-top:60px;padding:30px;background:var(--ink-2);border:1px solid var(--line);max-width:760px;}
+.aphorism .label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--paper-3);margin-bottom:10px;text-transform:uppercase;}
+.aphorism .equation{font-family:var(--display);font-size:1.4rem;font-style:italic;color:var(--paper);}
+.aphorism .equation b{color:var(--terracotta);font-style:normal;}
+.aphorism .gloss{margin-top:8px;font-size:.94rem;color:var(--paper-2);font-style:italic;}
+
+/* MODULE 1 — NARRATIVE BUILDER */
+.narr-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.narr-controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:20px;align-items:center;}
+@media(max-width:680px){.narr-controls{grid-template-columns:1fr;}}
+.narr-controls input{padding:13px 18px;background:var(--ink);border:1px solid var(--line-strong);
+  color:var(--paper);font-family:var(--display);font-size:1.05rem;font-style:italic;outline:none;}
+.narr-controls input:focus{border-color:var(--terracotta);}
+.narr-controls select{padding:11px 14px;background:var(--ink);border:1px solid var(--line-strong);
+  color:var(--paper);font-family:var(--mono);font-size:.84rem;outline:none;}
+.narr-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.narr-preset{padding:6px 14px;background:var(--ink);border:1px solid var(--line);
+  font-family:var(--mono);font-size:.78rem;color:var(--paper-2);cursor:pointer;
+  transition:all .15s;}
+.narr-preset:hover{border-color:var(--terracotta);color:var(--terracotta);}
+.chapters{display:flex;flex-direction:column;gap:6px;}
+.chapter{display:grid;grid-template-columns:80px 130px 1fr 80px auto;gap:14px;
+  padding:14px 18px;background:var(--ink);border:1px solid var(--line);align-items:center;}
+@media(max-width:780px){.chapter{grid-template-columns:1fr 80px;gap:8px;}.chapter > .age,.chapter > .arc,.chapter > .impact{display:none;}}
+.chapter .num{font-family:var(--mono);font-size:.78rem;color:var(--terracotta);letter-spacing:.1em;}
+.chapter .age{font-family:var(--mono);font-size:.84rem;color:var(--paper-2);}
+.chapter .text{font-family:var(--display);font-size:1.06rem;font-style:italic;}
+.chapter .arc{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:3px 8px;border:1px solid;}
+.chapter .arc.rise{color:var(--olive);border-color:var(--olive);}
+.chapter .arc.fall{color:var(--rust);border-color:var(--rust);}
+.chapter .arc.flat{color:var(--paper-3);border-color:var(--line-strong);}
+.chapter .arc.turn{color:var(--terracotta);border-color:var(--terracotta);}
+.chapter .impact{font-family:var(--mono);font-size:.78rem;color:var(--sand);text-align:center;}
+.chapter .del{font-family:var(--mono);font-size:.78rem;color:var(--paper-3);cursor:pointer;background:none;border:none;padding:4px 8px;}
+.chapter .del:hover{color:var(--rust);}
+.narr-arc{margin-top:24px;padding:20px;background:var(--ink);border:1px solid var(--line);}
+.narr-arc h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);margin-bottom:14px;}
+.narr-arc-svg{height:120px;}
+.narr-arc-svg svg{width:100%;height:100%;}
+
+/* MODULE 2 — VALUES */
+.val-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.val-info{margin-bottom:20px;font-family:var(--mono);font-size:.84rem;color:var(--paper-2);}
+.val-info b{color:var(--olive);}
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+@media(max-width:780px){.val-grid{grid-template-columns:repeat(2,1fr);}}
+.val{padding:14px 16px;background:var(--ink);border:1px solid var(--line);cursor:pointer;
+  transition:all .2s;display:flex;flex-direction:column;gap:4px;position:relative;}
+.val:hover{border-color:var(--olive);}
+.val.selected{border-color:var(--olive);background:rgba(164,180,101,.06);}
+.val.selected::before{content:"●";position:absolute;top:8px;right:10px;color:var(--olive);font-size:.7rem;}
+.val .name{font-family:var(--display);font-size:1.04rem;font-weight:500;}
+.val .gloss{font-family:var(--sans);font-size:.74rem;color:var(--paper-3);font-style:italic;line-height:1.4;}
+.val-summary{padding:24px;background:var(--ink);border:1px solid var(--line-strong);}
+.val-summary h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:14px;}
+.val-summary .picked{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.val-summary .pick-tag{padding:5px 12px;background:rgba(164,180,101,.12);border:1px solid var(--olive);
+  font-family:var(--mono);font-size:.78rem;color:var(--olive);}
+.val-summary .archetype{font-family:var(--display);font-size:1.5rem;font-style:italic;color:var(--paper);margin-bottom:8px;}
+.val-summary .gloss{color:var(--paper-2);font-style:italic;line-height:1.7;}
+
+/* MODULE 3 — PATTERNS */
+.pat-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.pat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:880px){.pat-grid{grid-template-columns:1fr;}}
+.pat-card{padding:24px;background:var(--ink);border:1px solid var(--line);position:relative;border-top:3px solid;}
+.pat-card.recurring{border-top-color:var(--rust);}
+.pat-card.absent{border-top-color:var(--wine);}
+.pat-card.tension{border-top-color:var(--terracotta);}
+.pat-card .kind{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;}
+.pat-card.recurring .kind{color:var(--rust);}
+.pat-card.absent .kind{color:var(--wine);}
+.pat-card.tension .kind{color:var(--terracotta);}
+.pat-card h5{font-family:var(--display);font-size:1.4rem;font-style:italic;margin:8px 0 12px;color:var(--paper);}
+.pat-card p{color:var(--paper-2);font-size:.96rem;line-height:1.7;margin-bottom:14px;}
+.pat-card .where{padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.74rem;color:var(--paper-3);}
+.pat-card .where b{color:var(--terracotta);}
+
+/* MODULE 4 — SCORE */
+.score-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:30px;}
+@media(max-width:880px){.score-stage{grid-template-columns:1fr;}}
+.score-display{text-align:center;}
+.score-circle{margin:0 auto 24px;width:240px;height:240px;position:relative;}
+.score-circle svg{width:100%;height:100%;transform:rotate(-90deg);}
+.score-circle circle{fill:none;stroke-width:8;}
+.score-circle .bg-c{stroke:var(--rim);}
+.score-circle .fg-c{stroke:var(--terracotta);transition:stroke-dashoffset .35s;}
+.score-circle .text{position:absolute;inset:0;display:grid;place-items:center;}
+.score-circle .text .num{font-family:var(--display);font-size:4rem;line-height:1;color:var(--terracotta);}
+.score-circle .text .label{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-3);margin-top:6px;}
+.score-verdict{font-family:var(--display);font-size:1.5rem;font-style:italic;margin-bottom:12px;color:var(--paper);}
+.score-summary{font-size:.96rem;color:var(--paper-2);font-style:italic;line-height:1.7;}
+.score-axes{display:flex;flex-direction:column;gap:12px;}
+.score-axis{padding:18px;background:var(--ink);border:1px solid var(--line);}
+.score-axis .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.score-axis .name{font-family:var(--display);font-size:1.18rem;font-weight:500;}
+.score-axis .val{font-family:var(--mono);font-size:1.05rem;color:var(--terracotta);font-weight:600;}
+.score-axis .meter{height:6px;background:var(--rim);overflow:hidden;}
+.score-axis .meter div{height:100%;}
+.score-axis.coh .meter div{background:var(--terracotta);}
+.score-axis.sig .meter div{background:var(--olive);}
+.score-axis.dir .meter div{background:var(--rust);}
+.score-axis.fit .meter div{background:var(--sand);}
+.score-axis .gloss{font-family:var(--sans);font-size:.82rem;color:var(--paper-3);margin-top:8px;font-style:italic;}
+
+/* MODULE 5 — PERSPECTIVES */
+.persp-stage{margin-top:30px;}
+.persp-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.persp-tab{padding:8px 18px;background:transparent;border:1px solid var(--line);
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--paper-2);cursor:pointer;transition:all .15s;}
+.persp-tab.active,.persp-tab:hover{border-color:var(--terracotta);color:var(--terracotta);background:rgba(212,152,95,.06);}
+.persp-card{padding:36px;background:var(--ink-2);border:1px solid var(--line);}
+.persp-card .lens{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);margin-bottom:14px;}
+.persp-card h3{font-family:var(--display);font-size:2rem;font-style:italic;margin-bottom:18px;color:var(--paper);font-weight:500;}
+.persp-card .body{font-size:1.06rem;color:var(--paper);line-height:1.85;max-width:780px;}
+.persp-card .body p{margin-bottom:14px;}
+.persp-card .body strong{color:var(--terracotta);font-weight:500;}
+.persp-card .body em{color:var(--olive);}
+.persp-card .closing{margin-top:24px;padding:18px;background:var(--ink);border-left:3px solid var(--terracotta);font-style:italic;font-size:1.1rem;}
+.persp-card .credits{margin-top:18px;font-family:var(--mono);font-size:.74rem;color:var(--paper-3);}
+
+/* STRIPS */
+.strip{padding:74px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--ink-2),var(--ink));}
+.strip-quote{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.8rem);
+  font-style:italic;text-align:center;max-width:980px;margin:0 auto;
+  line-height:1.32;letter-spacing:-.015em;}
+.strip-quote .accent{color:var(--terracotta);font-style:normal;}
+.strip-attr{text-align:center;font-family:var(--mono);font-size:.74rem;
+  color:var(--paper-3);margin-top:20px;letter-spacing:.16em;text-transform:uppercase;}
+
+footer{padding:74px 32px 36px;border-top:1px solid var(--line);background:var(--ink-2);}
+.foot-grid{max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;}
+@media(max-width:740px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-col h5{font-family:var(--mono);font-size:.7rem;color:var(--paper-3);
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+.foot-col a{display:block;padding:5px 0;color:var(--paper-2);font-size:.86rem;transition:color .15s;}
+.foot-col a:hover{color:var(--terracotta);}
+.foot-bot{max-width:1320px;margin:32px auto 0;padding-top:22px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-family:var(--mono);font-size:.74rem;color:var(--paper-3);}
+
+.fadeup{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s;}
+.fadeup.in{opacity:1;transform:translateY(0);}
+*::-webkit-scrollbar{width:8px;height:8px;}
+*::-webkit-scrollbar-track{background:var(--ink);}
+*::-webkit-scrollbar-thumb{background:var(--rim);border-radius:0;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text" data-en="Meaning Engine" data-zh="意义引擎"></div>
+    </a>
+    <div class="nav-links">
+      <a href="#narrative" data-en="narrative" data-zh="叙事"></a>
+      <a href="#values" data-en="values" data-zh="价值"></a>
+      <a href="#patterns" data-en="patterns" data-zh="模式"></a>
+      <a href="#score" data-en="score" data-zh="评分"></a>
+      <a href="#perspectives" data-en="lenses" data-zh="视角"></a>
+    </div>
+    <button class="lang-btn" id="lang-btn">中文</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span data-en="A SYSTEM TO CONSTRUCT & ANALYZE MEANING" data-zh="一套构建与分析意义的系统"></span>
+    </div>
+    <h1>
+      <span data-en="Meaning is not <span class='it'>given</span>.<br>It is <span class='it'>constructed</span>." data-zh="意义不是被<span class='it'>给予</span>的，<br>它是被<span class='it'>构建</span>的。"></span>
+    </h1>
+    <p class="lede">
+      <span data-en="A life is not a sequence of events. It is the <em>story</em> you tell about that sequence — and the values that story revealed, and the patterns it kept repeating, and the lens through which you eventually understand it. Five modules that take meaning seriously." data-zh="一生并非事件的序列。它是你为那个序列讲述的<em>故事</em> —— 是那故事所揭示的价值、它不断重复的模式、以及你最终用以理解它的镜头。五个模块，认真对待意义。"></span>
+    </p>
+    <div class="cta-row">
+      <a href="#narrative" class="btn btn-pri"><span data-en="Begin a narrative" data-zh="开始叙事"></span> →</a>
+      <a href="#perspectives" class="btn btn-sec"><span data-en="Switch lens" data-zh="切换镜头"></span></a>
+    </div>
+
+    <div class="aphorism">
+      <div class="label" data-en="THE OPERATING EQUATION" data-zh="运行方程"></div>
+      <div class="equation"><b>Meaning</b> = <b>Coherence</b> × <b>Significance</b> × <b>Direction</b></div>
+      <div class="gloss" data-en="A story that fits, that matters to you, that points somewhere." data-zh="一个连贯的、对你重要的、指向何方的故事。"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="A life is what you say happened<br>after the events were over." data-zh="一生，是事件结束之后，<br>你为它讲述的那段话。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Meaning Engine · Premise" data-zh="— 意义引擎 · 前提"></p>
+  </div>
+</section>
+
+<!-- MODULE 1 — NARRATIVE BUILDER -->
+<section id="narrative">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 01 · <span data-en="Narrative Builder" data-zh="叙事构建器"></span></h4>
+      <h2><span data-en="A life, broken into chapters." data-zh="一生，被拆分为章节。"></span></h2>
+      <p class="lede"><span data-en="Most people remember their lives as a stream. The brain prefers chapters. Add 8-12 of them — childhood scene, first love, first failure, the move, the loss — each labeled by emotional arc and lasting impact. The arc-line below shows the whole story at a glance." data-zh="大多数人把生命记成一道溪流。大脑偏爱章节。添加 8-12 章 —— 童年场景、初恋、初次失败、那次搬迁、那场失去 —— 每章标注情绪弧线与持久影响。下方弧线一眼即可看到整个故事。"></span></p>
+    </div>
+
+    <div class="narr-stage">
+      <div class="narr-controls">
+        <input type="text" id="ch-text" placeholder="Add a chapter..." data-en-placeholder="Add a chapter (e.g. 'Mother got sick when I was 12')" data-zh-placeholder="添加一章（如：'我 12 岁时母亲生病'）">
+        <select id="ch-arc">
+          <option value="rise" data-en="↑ Rise" data-zh="↑ 上升"></option>
+          <option value="fall" data-en="↓ Fall" data-zh="↓ 下降"></option>
+          <option value="flat" data-en="→ Plateau" data-zh="→ 平台"></option>
+          <option value="turn" data-en="∞ Turning point" data-zh="∞ 转折点"></option>
+        </select>
+        <button class="btn btn-pri" id="ch-add"><span data-en="Add" data-zh="添加"></span> +</button>
+      </div>
+      <div class="narr-presets" id="narr-presets"></div>
+      <div class="chapters" id="chapters"></div>
+      <div class="narr-arc">
+        <h5 data-en="Narrative arc · 0 → now" data-zh="叙事弧 · 0 → 当下"></h5>
+        <div class="narr-arc-svg"><svg id="arc-svg" viewBox="0 0 800 100" preserveAspectRatio="none"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 — VALUES -->
+<section id="values" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 02 · <span data-en="Value Mapping" data-zh="价值映射"></span></h4>
+      <h2><span data-en="Pick what you actually live for." data-zh="选出你实际为之而活的东西。"></span></h2>
+      <p class="lede"><span data-en="Schwartz's 16-value catalog. Choose 3-5 — no more. The exercise is selection, not collection. The constellation you pick reveals an archetype: the kind of meaning your life is structured around." data-zh="Schwartz 的 16 价值目录。选 3-5 项 —— 不要更多。这个练习是选择，不是收集。你所挑出的星座揭示一个原型：你生活围绕之运转的那种意义。"></span></p>
+    </div>
+
+    <div class="val-stage">
+      <div class="val-info">
+        <span data-en="Selected:" data-zh="已选："></span> <b id="val-count">0</b> / 5
+        <span style="margin-left:18px;color:var(--paper-3);" data-en="(pick 3-5 for a clear archetype)" data-zh="（选 3-5 项可形成清晰原型）"></span>
+      </div>
+      <div class="val-grid" id="val-grid"></div>
+      <div class="val-summary" id="val-summary"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 — PATTERNS -->
+<section id="patterns">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 03 · <span data-en="Pattern Detection" data-zh="模式检测"></span></h4>
+      <h2><span data-en="Themes that keep coming back." data-zh="不断回来的主题。"></span></h2>
+      <p class="lede"><span data-en="A meaningful life is not random. The same themes keep returning — the recurring (what you keep choosing), the absent (what you systematically avoid), and the tension (where two values you hold openly contradict). Identify them; they are doing more work than you think." data-zh="有意义的生命不是随机的。相同主题不断回归 —— 重复出现（你不断选择的）、系统缺席（你系统性回避的）、内在张力（你所持的两种价值公开矛盾之处）。识别它们；它们做的工作比你以为的多。"></span></p>
+    </div>
+
+    <div class="pat-stage">
+      <div class="pat-grid" id="pat-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="Patterns are the <span class='accent'>signature</span><br>of an unconscious choice." data-zh="模式是无意识选择的<span class='accent'>签名</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Meaning Engine · Postulate III" data-zh="— 意义引擎 · 公设三"></p>
+  </div>
+</section>
+
+<!-- MODULE 4 — SCORE -->
+<section id="score">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 04 · <span data-en="Meaning Score" data-zh="意义评分"></span></h4>
+      <h2><span data-en="Four axes. One reading." data-zh="四个轴。一个读数。"></span></h2>
+      <p class="lede"><span data-en="<em>Coherence</em> — does the narrative hang together? <em>Significance</em> — do the chapters matter to you, not just to others? <em>Direction</em> — is the arc going somewhere? <em>Fit</em> — does the life you describe match the values you claim? The composite is not a verdict. It is a mirror." data-zh="<em>连贯性</em> —— 叙事是否成立？<em>重要性</em> —— 章节对你而言重要吗，而非仅对他人？<em>方向</em> —— 弧线指向何方？<em>契合</em> —— 你所描述的生活与你所声称的价值是否相符？复合分不是判决，它是一面镜子。"></span></p>
+    </div>
+
+    <div class="score-stage">
+      <div class="score-display">
+        <div class="score-circle">
+          <svg viewBox="0 0 100 100">
+            <circle class="bg-c" cx="50" cy="50" r="45"/>
+            <circle class="fg-c" id="score-c" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"/>
+          </svg>
+          <div class="text">
+            <div>
+              <div class="num" id="score-num">—</div>
+              <div class="label" data-en="meaning index" data-zh="意义指数"></div>
+            </div>
+          </div>
+        </div>
+        <div class="score-verdict" id="score-verdict"></div>
+        <div class="score-summary" id="score-summary"></div>
+      </div>
+      <div class="score-axes" id="score-axes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5 — PERSPECTIVES -->
+<section id="perspectives" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 05 · <span data-en="Multi-Perspective View" data-zh="多视角"></span></h4>
+      <h2><span data-en="The same life. Three lenses." data-zh="同一段生命。三种镜头。"></span></h2>
+      <p class="lede"><span data-en="The biological lens sees a primate's evolutionary scaffolding. The social lens sees a member of a culture, a class, a generation. The philosophical lens sees a being asking the only question worth asking. None is the truth. All are necessary." data-zh="生物学镜头看见一只灵长类的演化脚手架。社会学镜头看见某个文化、阶层、世代的成员。哲学镜头看见一个存在者在追问唯一值得追问的问题。没有哪一个是真理。三者都必需。"></span></p>
+    </div>
+
+    <div class="persp-stage">
+      <div class="persp-tabs" id="persp-tabs"></div>
+      <div class="persp-card" id="persp-card"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="The meaning of a life is not <span class='accent'>found</span>.<br>It is <span class='accent'>laid down</span> while walking." data-zh="生命的意义不是被<span class='accent'>找到</span>的，<br>它是行走时被<span class='accent'>铺下</span>的。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Meaning Engine · Coda · adapted from Antonio Machado" data-zh="— 意义引擎 · 尾声 · 改自 Antonio Machado"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="brand" style="margin-bottom:18px;">
+        <div class="brand-mark"></div>
+        <div class="brand-text" data-en="Meaning Engine" data-zh="意义引擎"></div>
+      </div>
+      <p style="color:var(--paper-2);font-size:.92rem;max-width:320px;line-height:1.7;font-style:italic;" data-en="A system to construct and analyze meaning. Part of the Psyverse portfolio — instruments for thinking at planetary scale." data-zh="一套构建与分析意义的系统。Psyverse 矩阵的一员 —— 面向行星尺度思考的工具。"></p>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Modules" data-zh="模块"></h5>
+      <a href="#narrative" data-en="Narrative" data-zh="叙事"></a>
+      <a href="#values" data-en="Values" data-zh="价值"></a>
+      <a href="#patterns" data-en="Patterns" data-zh="模式"></a>
+      <a href="#score" data-en="Score" data-zh="评分"></a>
+      <a href="#perspectives" data-en="Perspectives" data-zh="视角"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Sister Sites" data-zh="姊妹站点"></h5>
+      <a href="https://attention.psyverse.fun" data-en="Attention OS" data-zh="注意力 OS"></a>
+      <a href="https://truth.psyverse.fun" data-en="Truth Engine" data-zh="真理引擎"></a>
+      <a href="https://reality.psyverse.fun" data-en="Reality Explorer" data-zh="现实解析器"></a>
+      <a href="https://mirror.psyverse.fun" data-en="Humanity Mirror" data-zh="人类之镜"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Network" data-zh="网络"></h5>
+      <a href="https://psyverse.fun">Psyverse</a>
+      <a href="https://github.com/gewenbo888/meaning-engine">GitHub</a>
+      <a href="mailto:gewenbo84@gmail.com">Contact</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Psyverse · Meaning Engine</span>
+    <span data-en="Built by Gewenbo · v1.0" data-zh="Gewenbo 制作 · v1.0"></span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════ DATA ════════════════════════ */
+
+const PRESETS = [
+  { name:{en:'A scientist', zh:'一位科学家'},
+    chapters:[
+      {age:'5', t:{en:'Watched the moon and asked where it came from', zh:'看月亮，问它从哪里来'}, arc:'rise', impact:9},
+      {age:'12', t:{en:'First microscope; saw cells move', zh:'第一台显微镜；看见细胞在动'}, arc:'turn', impact:9},
+      {age:'17', t:{en:'Failed physics olympiad — kept going anyway', zh:'物理奥林匹克失利 —— 仍继续'}, arc:'fall', impact:6},
+      {age:'24', t:{en:'PhD start; lab became a second home', zh:'博士开始；实验室成为第二个家'}, arc:'rise', impact:8},
+      {age:'31', t:{en:'A paper rejected 4 times; finally published', zh:'一篇论文被拒 4 次；终被发表'}, arc:'turn', impact:7},
+      {age:'42', t:{en:'Mentor died; took over the group', zh:'导师离世；接管研究组'}, arc:'fall', impact:9},
+      {age:'56', t:{en:'A junior researcher cited my early work in their thesis', zh:'一位年轻研究员在博士论文里引用我早期工作'}, arc:'rise', impact:8},
+    ] },
+  { name:{en:'A founder', zh:'一位创始人'},
+    chapters:[
+      {age:'8', t:{en:'Built a lemonade stand with a profit-sharing model', zh:'摆柠檬水摊位，搞了个分润模型'}, arc:'rise', impact:6},
+      {age:'15', t:{en:'Family business closed; learned what failure smells like', zh:'家族生意倒闭；学到失败的气味'}, arc:'fall', impact:9},
+      {age:'22', t:{en:'Quit a stable job for a 3-person startup', zh:'辞掉稳定工作进 3 人创业团队'}, arc:'turn', impact:8},
+      {age:'27', t:{en:'First exit — life-changing money', zh:'第一次退出 —— 改变人生的钱'}, arc:'rise', impact:9},
+      {age:'33', t:{en:'Second startup failed; depression year', zh:'第二次创业失败；抑郁的一年'}, arc:'fall', impact:9},
+      {age:'38', t:{en:'Started solo; rebuilt from a notebook', zh:'独自开始；从一个笔记本重建'}, arc:'turn', impact:7},
+      {age:'47', t:{en:'Third company went public', zh:'第三家公司上市'}, arc:'rise', impact:8},
+    ] },
+  { name:{en:'A parent', zh:'一位家长'},
+    chapters:[
+      {age:'7', t:{en:'Younger sister born; learned what it means to look after someone', zh:'妹妹出生；学会照顾别人意味着什么'}, arc:'rise', impact:7},
+      {age:'19', t:{en:'Lost a parent; childhood ended in a week', zh:'失去一位父母；童年在一周内结束'}, arc:'fall', impact:10},
+      {age:'27', t:{en:'Met partner; the easiest decision of my life', zh:'遇见伴侣；人生最简单的决定'}, arc:'rise', impact:8},
+      {age:'31', t:{en:'First child — completely reorganized self', zh:'第一个孩子 —— 自我完全重组'}, arc:'turn', impact:10},
+      {age:'42', t:{en:'Career sacrifice for second child\'s special needs', zh:'为第二个孩子的特殊需求牺牲事业'}, arc:'flat', impact:8},
+      {age:'58', t:{en:'Children left home; redefined who I was', zh:'孩子离家；重新定义自己是谁'}, arc:'turn', impact:7},
+      {age:'65', t:{en:'First grandchild; full circle in a way nothing else has been', zh:'第一个孙辈；以前所未有的方式画上闭环'}, arc:'rise', impact:9},
+    ] },
+];
+
+const VALUES = [
+  { id:'truth', name:{en:'Truth', zh:'真理'}, gloss:{en:'unflinching honesty about what is', zh:'对所是之物毫不退缩的诚实'} },
+  { id:'beauty', name:{en:'Beauty', zh:'美'}, gloss:{en:'the made and the seen, in their right form', zh:'被造与被见之物的恰当形式'} },
+  { id:'love', name:{en:'Love', zh:'爱'}, gloss:{en:'sustained attention to specific others', zh:'对特定他人的持续注意'} },
+  { id:'freedom', name:{en:'Freedom', zh:'自由'}, gloss:{en:'authoring your own choices', zh:'撰写你自己的选择'} },
+  { id:'justice', name:{en:'Justice', zh:'公正'}, gloss:{en:'fair treatment as a structural value', zh:'公平对待作为结构性价值'} },
+  { id:'mastery', name:{en:'Mastery', zh:'精通'}, gloss:{en:'becoming truly skilled at one thing', zh:'在一件事上真正精通'} },
+  { id:'growth', name:{en:'Growth', zh:'成长'}, gloss:{en:'the next version of yourself', zh:'下一个版本的自己'} },
+  { id:'service', name:{en:'Service', zh:'服务'}, gloss:{en:'usefulness to others, not visible to you', zh:'对他人的有用，不必你看见'} },
+  { id:'play', name:{en:'Play', zh:'玩耍'}, gloss:{en:'doing for its own sake', zh:'为做而做'} },
+  { id:'security', name:{en:'Security', zh:'安全'}, gloss:{en:'absence of threat, room to think', zh:'威胁缺席，思考的空间'} },
+  { id:'belonging', name:{en:'Belonging', zh:'归属'}, gloss:{en:'a we that recognizes you', zh:'一个认得你的"我们"'} },
+  { id:'autonomy', name:{en:'Autonomy', zh:'自主'}, gloss:{en:'set your own pace, terms, ends', zh:'设定自己的步调、条款、目的'} },
+  { id:'wisdom', name:{en:'Wisdom', zh:'智慧'}, gloss:{en:'the right action under uncertainty', zh:'不确定下的正确行动'} },
+  { id:'courage', name:{en:'Courage', zh:'勇气'}, gloss:{en:'doing the hard thing when scared', zh:'害怕时仍做那件难事'} },
+  { id:'simplicity', name:{en:'Simplicity', zh:'简朴'}, gloss:{en:'fewer things, more deeply', zh:'更少之物，更深入之'} },
+  { id:'transcendence', name:{en:'Transcendence', zh:'超越'}, gloss:{en:'beyond the self, briefly', zh:'短暂地超越自我'} },
+];
+
+const PERSPECTIVES = [
+  { id:'bio', name:{en:'Biological', zh:'生物学'},
+    title:{en:'You are a primate temporarily organized.', zh:'你是一只暂时被组织起来的灵长类。'},
+    body:{en:`<p>From the biological lens, your life is the persistence of a particular metabolic loop in a particular skull. Your <strong>narrative</strong> is what your hippocampus has filed; your <strong>values</strong> are evolutionary scaffolding (status, mate, kin, fairness, novelty) given articulate form by language. Your <em>patterns</em> are the deep grooves of childhood attachment patterns, modulated by hormones and sleep.</p><p>This lens is right but <strong>not exhaustive</strong>. The biological substrate explains why meaning is possible — it does not explain why this particular meaning, with these particular themes, in this particular life. The substrate is the canvas; you are the painting.</p>`,
+        zh:`<p>从生物学镜头看，你的生命是一个特定颅骨内特定代谢循环的持续。你的<strong>叙事</strong>是海马体所归档之物；你的<strong>价值</strong>是演化脚手架（地位、配偶、亲属、公平、新奇），由语言赋予清晰形式。你的<em>模式</em>是童年依恋模式的深沟，被荷尔蒙与睡眠所调制。</p><p>此镜头正确但<strong>不充分</strong>。生物学衬底解释意义为何可能 —— 不解释为何这个特定意义、带这些特定主题、出现在这个特定生命之中。衬底是画布；你是画。</p>`},
+    closing:{en:'You are made of stardust running a 20-watt model of stardust.', zh:'你由星尘构成，正以 20 瓦的功率运行一份关于星尘的模型。'},
+    credits:{en:'— informed by Sapolsky, Damasio, Tomasello', zh:'— 引自 Sapolsky、Damasio、Tomasello'} },
+  { id:'social', name:{en:'Social', zh:'社会学'},
+    title:{en:'You are a member of a culture, with a date.', zh:'你是某个文化的成员，带着一个日期。'},
+    body:{en:`<p>From the social lens, your life is the intersection of a generational moment, a class position, a national identity, an economic system, and the languages you happened to inherit. The <strong>chapters</strong> you remember are the ones your culture made memorable. Your <strong>values</strong> are mostly drawn from a finite local menu — different cultures put different items on it.</p><p>Most of what feels like personal choice was a structural choice made by people you will never meet. <em>This is not insulting</em>; it is liberating. To see the menu is to begin to choose what is not on it.</p>`,
+        zh:`<p>从社会学镜头看，你的生命是一个世代时刻、阶层位置、民族身份、经济制度，与你恰巧继承的语言之交集。你所记得的<strong>章节</strong>是你的文化让它们值得被记住的那些。你的<strong>价值</strong>多数来自一份有限的本地菜单 —— 不同文化在菜单上放不同条目。</p><p>许多感觉是个人选择的事，其实是你永远见不到的人所做的结构性选择。<em>这不是侮辱</em>；它是解放。看见菜单，就是开始选择菜单上未列的东西。</p>`},
+    closing:{en:'No life is private. Every choice is voted on by the dead.', zh:'没有哪段生命是私人的。每一个选择都由死者投票通过。'},
+    credits:{en:'— informed by Bourdieu, Putnam, Berger & Luckmann', zh:'— 引自 Bourdieu、Putnam、Berger 与 Luckmann'} },
+  { id:'phil', name:{en:'Philosophical', zh:'哲学'},
+    title:{en:'You are the only one asking the question.', zh:'你是唯一在问那问题的人。'},
+    body:{en:`<p>From the philosophical lens, your life is a stretch of finite time during which a particular consciousness was given the chance to ask, and answer, the question: <em>given that I exist, what should I do with the existence I have?</em></p><p>The biological scaffolding is the equipment. The social context is the room. But the <strong>question</strong> — and what you do with it — is yours alone. No one else can ask it for you, and no one else can be evaluated for your answer.</p><p>The Meaning Engine\'s output is not a score. It is a posture: <em>you have the question; you have the time; you have a finite number of moves. Make them deliberately</em>.</p>`,
+        zh:`<p>从哲学镜头看，你的生命是一段有限时间，其间某个特定意识被给予机会去发问、并回答这一问题：<em>既然我存在，我该如何使用我所拥有的存在？</em></p><p>生物学脚手架是装备。社会语境是房间。但那个<strong>问题</strong> —— 以及你拿它做什么 —— 只属于你。没有人可以替你问，也没有人会因你的答案被评判。</p><p>意义引擎的输出不是分数，它是一种姿态：<em>问题在你这里；时间在你这里；你能走的步数有限。请审慎地走每一步。</em></p>`},
+    closing:{en:'The fact that nothing has cosmic meaning is the fact that this meaning has to be made by someone — and you are someone.', zh:'没有任何东西具有宇宙意义这一事实，正是这意义必须由某人造出之事实 —— 而你就是那个"某人"。'},
+    credits:{en:'— informed by Frankl, Camus, Wittgenstein, Confucius', zh:'— 引自弗兰克尔、加缪、维特根斯坦、孔子'} },
+];
+
+const ARCHETYPES = {
+  truth_wisdom: {en:'The Seeker', zh:'求索者', g:{en:'You build meaning by understanding. The arc bends toward clarity.', zh:'你通过理解建构意义。弧线弯向清晰。'}},
+  love_belonging: {en:'The Connector', zh:'连接者', g:{en:'You build meaning by belonging. The arc bends toward presence.', zh:'你通过归属建构意义。弧线弯向在场。'}},
+  freedom_autonomy: {en:'The Sovereign', zh:'自治者', g:{en:'You build meaning by authoring. The arc bends toward agency.', zh:'你通过撰写建构意义。弧线弯向主体性。'}},
+  beauty_play: {en:'The Maker', zh:'造物者', g:{en:'You build meaning by making. The arc bends toward form.', zh:'你通过创造建构意义。弧线弯向形态。'}},
+  service_justice: {en:'The Steward', zh:'看护者', g:{en:'You build meaning by usefulness. The arc bends toward fairness.', zh:'你通过有用建构意义。弧线弯向公正。'}},
+  mastery_growth: {en:'The Apprentice', zh:'学徒', g:{en:'You build meaning by getting better. The arc bends toward mastery.', zh:'你通过精进建构意义。弧线弯向精通。'}},
+  courage_transcendence: {en:'The Pilgrim', zh:'朝圣者', g:{en:'You build meaning by going beyond. The arc bends toward what you are not yet.', zh:'你通过超越建构意义。弧线弯向"你还不是"的那部分。'}},
+  default: {en:'The Composite', zh:'复合者', g:{en:'You hold values from several traditions at once. Power is the integration; cost is the cross-pull.', zh:'你同时持有多种传统中的价值。力量在于整合；代价在于相互拉扯。'}},
+};
+
+/* ════════════════════════ I18N ════════════════════════ */
+function isZh(){ return document.body.classList.contains('zh'); }
+function applyLang(lang){
+  document.body.classList.toggle('zh', lang==='zh');
+  localStorage.setItem('me-lang', lang);
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.getElementById('lang-btn').textContent = lang==='zh' ? 'EN' : '中文';
+  document.querySelectorAll('[data-en], [data-zh]').forEach(el=>{
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    const txt = lang==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (txt != null) el.innerHTML = txt;
+  });
+  document.querySelectorAll('input[data-en-placeholder]').forEach(el=>{
+    el.placeholder = lang==='zh' ? el.dataset.zhPlaceholder : el.dataset.enPlaceholder;
+  });
+  document.querySelectorAll('option[data-en], option[data-zh]').forEach(o=>{
+    o.textContent = lang==='zh' ? (o.getAttribute('data-zh') || o.textContent) : (o.getAttribute('data-en') || o.textContent);
+  });
+  renderPresets(); renderChapters(); renderValGrid(); renderValSummary(); renderPatterns(); renderScore(); renderPerspectives(); renderPerspCard(curPersp);
+}
+document.getElementById('lang-btn').onclick=()=>applyLang(isZh()?'en':'zh');
+
+/* ════════════════════════ MODULE 1 — NARRATIVE ════════════════════════ */
+let chapters = [];
+function renderPresets(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('narr-presets').innerHTML = PRESETS.map((p,i)=>
+    `<button class="narr-preset" data-i="${i}">${lang==='zh'?'载入：':'Load: '}${p.name[lang]}</button>`).join('');
+  document.querySelectorAll('.narr-preset').forEach(b=>b.onclick=()=>{
+    chapters = PRESETS[+b.dataset.i].chapters.map(c=>({...c}));
+    renderChapters();
+  });
+}
+function renderChapters(){
+  const lang = isZh()?'zh':'en';
+  const arcLabels = {rise:lang==='zh'?'↑ 上升':'↑ Rise', fall:lang==='zh'?'↓ 下降':'↓ Fall', flat:lang==='zh'?'→ 平台':'→ Plateau', turn:lang==='zh'?'∞ 转折':'∞ Turn'};
+  if (chapters.length === 0) {
+    document.getElementById('chapters').innerHTML = `<div style="padding:30px;text-align:center;color:var(--paper-3);font-style:italic;">${lang==='zh'?'添加章节，或载入一个示例。':'Add a chapter, or load a sample life.'}</div>`;
+  } else {
+    document.getElementById('chapters').innerHTML = chapters.map((c,i)=>`
+      <div class="chapter">
+        <div class="num">CH ${(i+1).toString().padStart(2,'0')}</div>
+        <div class="age">${lang==='zh'?'年龄 ':'Age '}${c.age}</div>
+        <div class="text">"${(typeof c.t === 'object' ? c.t[lang] : c.t)}"</div>
+        <div class="arc ${c.arc}">${arcLabels[c.arc]}</div>
+        <div class="impact">★ ${c.impact}/10</div>
+        <button class="del" data-i="${i}">×</button>
+      </div>
+    `).join('');
+    document.querySelectorAll('.chapter .del').forEach(b=>b.onclick=()=>{
+      chapters.splice(+b.dataset.i, 1); renderChapters();
+    });
+  }
+  renderArc();
+  renderPatterns();
+  renderScore();
+}
+function renderArc(){
+  const svg = document.getElementById('arc-svg');
+  if (chapters.length < 2) { svg.innerHTML = ''; return; }
+  const arcVal = {rise:1, turn:.7, flat:0, fall:-1};
+  let acc = 50, points = [];
+  chapters.forEach((c, i) => {
+    const x = (i / (chapters.length - 1)) * 800;
+    acc += arcVal[c.arc] * (c.impact || 5) * 4;
+    acc = Math.max(15, Math.min(85, acc));
+    points.push([x, 100 - acc]);
+  });
+  const path = points.map((p,i)=>`${i?'L':'M'} ${p[0]} ${p[1]}`).join(' ');
+  const dots = points.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--terracotta)"/>`).join('');
+  svg.innerHTML = `<line x1="0" y1="50" x2="800" y2="50" stroke="rgba(238,223,182,.1)" stroke-dasharray="3 4"/>
+    <path d="${path}" fill="none" stroke="var(--terracotta)" stroke-width="2"/>${dots}`;
+}
+document.getElementById('ch-add').onclick = () => {
+  const t = document.getElementById('ch-text').value.trim();
+  if (!t) return;
+  const arc = document.getElementById('ch-arc').value;
+  const age = chapters.length === 0 ? 5 : Math.min(80, parseInt(chapters[chapters.length-1].age) + Math.round(5 + Math.random()*8));
+  chapters.push({age:age.toString(), t, arc, impact: Math.round(5 + Math.random()*4)});
+  document.getElementById('ch-text').value = '';
+  renderChapters();
+};
+document.getElementById('ch-text').addEventListener('keydown', e=>{ if (e.key === 'Enter') document.getElementById('ch-add').click(); });
+
+/* ════════════════════════ MODULE 2 — VALUES ════════════════════════ */
+let selectedVals = new Set(['truth','wisdom','growth']);
+function renderValGrid(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('val-grid').innerHTML = VALUES.map(v=>`
+    <div class="val ${selectedVals.has(v.id)?'selected':''}" data-id="${v.id}">
+      <div class="name">${v.name[lang]}</div>
+      <div class="gloss">${v.gloss[lang]}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.val').forEach(el=>el.onclick=()=>{
+    const id = el.dataset.id;
+    if (selectedVals.has(id)) { selectedVals.delete(id); }
+    else if (selectedVals.size < 5) { selectedVals.add(id); }
+    renderValGrid(); renderValSummary(); renderPatterns(); renderScore();
+  });
+  document.getElementById('val-count').textContent = selectedVals.size;
+}
+function getArchetype(){
+  const ids = [...selectedVals];
+  for (const k in ARCHETYPES) {
+    if (k === 'default') continue;
+    const parts = k.split('_');
+    if (parts.every(p => ids.includes(p))) return ARCHETYPES[k];
+  }
+  return ARCHETYPES.default;
+}
+function renderValSummary(){
+  const lang = isZh()?'zh':'en';
+  const arch = getArchetype();
+  const tags = [...selectedVals].map(id => {
+    const v = VALUES.find(x=>x.id===id);
+    return `<span class="pick-tag">${v.name[lang]}</span>`;
+  }).join('');
+  document.getElementById('val-summary').innerHTML = `
+    <h5>${lang==='zh'?'你的价值星座':'YOUR VALUE CONSTELLATION'}</h5>
+    <div class="picked">${tags || `<span style="color:var(--paper-3);font-style:italic;">${lang==='zh'?'尚未选择':'nothing selected yet'}</span>`}</div>
+    <div class="archetype">"${arch[lang === 'zh' ? 'zh' : 'en']}"</div>
+    <div class="gloss">${arch.g[lang]}</div>
+  `;
+}
+
+/* ════════════════════════ MODULE 3 — PATTERNS ════════════════════════ */
+function renderPatterns(){
+  const lang = isZh()?'zh':'en';
+  // Recurring: arcs that repeat
+  const arcs = chapters.map(c=>c.arc);
+  const recur = {};
+  arcs.forEach(a=>recur[a]=(recur[a]||0)+1);
+  let mostArc = 'flat', mostN = 0;
+  Object.entries(recur).forEach(([a,n])=>{ if (n>mostN){mostN=n;mostArc=a;} });
+  const arcText = { rise:{en:'rise',zh:'上升'}, fall:{en:'fall',zh:'下降'}, flat:{en:'plateau',zh:'平台'}, turn:{en:'turning point',zh:'转折点'} };
+  // Absent: which arcs missing
+  const allArcs = ['rise','fall','flat','turn'];
+  const absent = allArcs.filter(a => !arcs.includes(a));
+  // Tension: contrasting values
+  const tensions = [
+    {a:'security', b:'freedom', t:{en:'Security ↔ Freedom', zh:'安全 ↔ 自由'}, d:{en:'You want safety AND total agency. Most decisions sit on this fault line.', zh:'你想要安全感"和"完全自主。大多数决定就坐在这条断层上。'}},
+    {a:'belonging', b:'autonomy', t:{en:'Belonging ↔ Autonomy', zh:'归属 ↔ 自主'}, d:{en:'You want to be part of a we and to set your own course. Hard to do both at once.', zh:'你想成为"我们"的一部分，又想自己定航向。两者同时做很难。'}},
+    {a:'mastery', b:'play', t:{en:'Mastery ↔ Play', zh:'精通 ↔ 玩耍'}, d:{en:'Discipline of mastery vs liberty of play. Both can produce meaning; not on the same Tuesday.', zh:'精通的纪律 vs 玩耍的自由。两者都能产出意义；不在同一个星期二。'}},
+    {a:'service', b:'transcendence', t:{en:'Service ↔ Transcendence', zh:'服务 ↔ 超越'}, d:{en:'Helping the world below you, while reaching above it. Time has to be allocated.', zh:'帮助你下方的世界，同时向其上伸展。时间必须分配。'}},
+    {a:'truth', b:'love', t:{en:'Truth ↔ Love', zh:'真理 ↔ 爱'}, d:{en:'Sometimes the loving thing is not the true thing, and vice versa. The classic ethical knot.', zh:'有时充满爱的事不是真实的事，反之亦然。经典伦理结。'}},
+  ];
+  const liveTensions = tensions.filter(t => selectedVals.has(t.a) && selectedVals.has(t.b));
+
+  const cards = [];
+  cards.push({
+    cls:'recurring',
+    kind:lang==='zh'?'重复出现':'RECURRING',
+    h:lang==='zh' ? `"${arcText[mostArc].zh}"模式 ×${mostN}` : `The "${arcText[mostArc].en}" pattern ×${mostN}`,
+    p:lang==='zh' ? `你的人生章节中 ${mostArc==='turn'?'转折点':mostArc==='rise'?'上升':mostArc==='fall'?'下降':'平台'} 占主导。这意味着你 ${mostArc==='rise'?'倾向于看见每段经历的成长面':mostArc==='fall'?'对损失格外敏锐 —— 它们成为意义的承重墙':mostArc==='turn'?'倾向于把人生组织成关键决定之间的桥梁':'倾向于在稳定状态中找意义，而非在事件中'}。`
+      : `${mostArc.charAt(0).toUpperCase()+mostArc.slice(1)} chapters dominate your story. This means you ${mostArc==='rise'?'tend to see the growth in every experience':mostArc==='fall'?'are unusually sensitive to losses — they become load-bearing walls of meaning':mostArc==='turn'?'organize your life around pivot decisions':'find meaning in steady states more than in events'}.`,
+    where:lang==='zh' ? `<b>${mostN}/${chapters.length}</b> 个章节` : `<b>${mostN}/${chapters.length}</b> chapters`
+  });
+  if (absent.length > 0) {
+    cards.push({
+      cls:'absent',
+      kind:lang==='zh'?'系统性缺席':'SYSTEMATICALLY ABSENT',
+      h:lang==='zh' ? `"${arcText[absent[0]].zh}"从未出现` : `"${arcText[absent[0]].en}" never appears`,
+      p:lang==='zh' ? `你的叙事完全没有"${arcText[absent[0]].zh}"。这可能意味着你 ${absent[0]==='fall'?'压抑或忘记了重要损失，或确实少有损失':absent[0]==='turn'?'尚未做出真正的关键决定 —— 或者已做但未识别':absent[0]==='rise'?'低估了已发生的成长 —— 是时候重读章节了':'未能识别长期稳定期作为意义的来源'}。`
+        : `Your narrative contains no "${arcText[absent[0]].en}". This could mean you ${absent[0]==='fall'?'have repressed or forgotten significant losses, or genuinely had few':absent[0]==='turn'?'have not yet made a real pivot decision — or have, and not recognized it':absent[0]==='rise'?'have under-credited the growth that did occur — re-read your chapters':'have not recognized stable periods as sources of meaning'}.`,
+      where:lang==='zh' ? `<b>0</b>/${chapters.length} 个章节` : `<b>0</b>/${chapters.length} chapters`
+    });
+  } else {
+    cards.push({
+      cls:'absent',
+      kind:lang==='zh'?'系统性缺席':'SYSTEMATICALLY ABSENT',
+      h:lang==='zh' ? '所有四种弧线都已出现' : 'All four arcs are present',
+      p:lang==='zh' ? '你的叙事在情感弧线上是平衡的 —— 包含上升、下降、转折与平台。这是叙事健康的指标：你不抑制任何一类经验。' : 'Your narrative is balanced across emotional arcs — including rise, fall, turn, and plateau. A marker of narrative health: you suppress none of the categories of experience.',
+      where:lang==='zh' ? `4/4 弧线类型` : `4/4 arc types`
+    });
+  }
+  if (liveTensions.length > 0) {
+    const t = liveTensions[0];
+    cards.push({
+      cls:'tension',
+      kind:lang==='zh'?'张力':'TENSION',
+      h:t.t[lang],
+      p:t.d[lang],
+      where:lang==='zh' ? `两值都<b>持有</b>` : `both <b>held</b>`
+    });
+  } else if (selectedVals.size >= 3) {
+    cards.push({
+      cls:'tension',
+      kind:lang==='zh'?'张力':'TENSION',
+      h:lang==='zh' ? '价值无明显冲突' : 'No declared value tensions',
+      p:lang==='zh' ? '你所选的价值在主要轴线上不直接冲突。这可能是因为它们真的协调，也可能是你尚未把矛盾的价值同时承认出来。' : 'Your selected values do not conflict on major axes. This could mean they genuinely harmonize, or that you have not yet acknowledged a value you also hold but did not name.',
+      where:lang==='zh' ? `于 ${selectedVals.size} 价值中` : `across ${selectedVals.size} values`
+    });
+  } else {
+    cards.push({
+      cls:'tension',
+      kind:lang==='zh'?'张力':'TENSION',
+      h:lang==='zh' ? '需更多价值才能识别' : 'Need more values to detect',
+      p:lang==='zh' ? '请在第二模块中选择至少 3 个价值。张力只有在多个价值同时被持有时才会显现。' : 'Pick at least 3 values in Module 02. Tensions only become visible when multiple values are held simultaneously.',
+      where:lang==='zh' ? `${selectedVals.size}/3 价值` : `${selectedVals.size}/3 values`
+    });
+  }
+  document.getElementById('pat-grid').innerHTML = cards.map(c=>`
+    <div class="pat-card ${c.cls}">
+      <div class="kind">${c.kind}</div>
+      <h5>${c.h}</h5>
+      <p>${c.p}</p>
+      <div class="where">${c.where}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 4 — SCORE ════════════════════════ */
+function renderScore(){
+  const lang = isZh()?'zh':'en';
+  // Coherence: chapters > 5 + values 3-5 + at least 2 arc types
+  let coh = 0;
+  if (chapters.length >= 5) coh += 30;
+  if (chapters.length >= 8) coh += 20;
+  if (selectedVals.size >= 3) coh += 25;
+  if (new Set(chapters.map(c=>c.arc)).size >= 2) coh += 25;
+  // Significance: average impact
+  const sig = chapters.length === 0 ? 0 : Math.min(100, (chapters.reduce((a,c)=>a+(c.impact||5),0)/chapters.length) * 10);
+  // Direction: ratio of rises + turns (forward momentum)
+  const fwd = chapters.filter(c=>c.arc==='rise'||c.arc==='turn').length;
+  const dir = chapters.length === 0 ? 0 : Math.round((fwd / chapters.length) * 100);
+  // Fit: values count + chapters count combined
+  const fit = Math.min(100, (selectedVals.size * 15) + (chapters.length >= 5 ? 25 : chapters.length * 5));
+  const composite = Math.round((coh * 0.3) + (sig * 0.25) + (dir * 0.2) + (fit * 0.25));
+  document.getElementById('score-num').textContent = chapters.length === 0 && selectedVals.size === 0 ? '—' : composite;
+  document.getElementById('score-c').setAttribute('stroke-dashoffset', 283 * (1 - composite/100));
+  let verdict, summary;
+  if (composite < 30) { verdict = lang==='zh'?'尚未成形':'Not yet formed'; summary = lang==='zh'?'添加章节并选择价值，观察意义如何聚合。':'Add chapters and select values. Watch meaning take shape.'; }
+  else if (composite < 55) { verdict = lang==='zh'?'初具轮廓':'Outline emerging'; summary = lang==='zh'?'雏形已现。继续添加细节、价值、转折点。':'A skeleton is visible. Add detail, values, turning points.'; }
+  else if (composite < 75) { verdict = lang==='zh'?'结构稳健':'Structure holds'; summary = lang==='zh'?'你的叙事自洽，价值清晰。下一步：寻找可能被忽略的章节。':'Your narrative is coherent, your values explicit. Next: hunt for chapters you may have under-weighted.'; }
+  else { verdict = lang==='zh'?'高完整性':'High integrity'; summary = lang==='zh'?'你的叙事、价值、模式互相印证。这是少见的内在对齐。':'Your narrative, values, and patterns all reinforce each other. That is a rare internal alignment.'; }
+  document.getElementById('score-verdict').textContent = verdict;
+  document.getElementById('score-summary').textContent = summary;
+  // Axes
+  const axisData = [
+    {cls:'coh', name:{en:'Coherence',zh:'连贯性'}, val:coh, gloss:{en:'Does the narrative hang together?', zh:'叙事是否成立？'}},
+    {cls:'sig', name:{en:'Significance',zh:'重要性'}, val:Math.round(sig), gloss:{en:'Do the chapters matter to you?', zh:'章节对你是否重要？'}},
+    {cls:'dir', name:{en:'Direction',zh:'方向'}, val:dir, gloss:{en:'Is the arc going somewhere?', zh:'弧线是否指向何方？'}},
+    {cls:'fit', name:{en:'Fit',zh:'契合'}, val:Math.round(fit), gloss:{en:'Life ↔ stated values', zh:'生命 ↔ 所声称的价值'}},
+  ];
+  document.getElementById('score-axes').innerHTML = axisData.map(a=>`
+    <div class="score-axis ${a.cls}">
+      <div class="top"><span class="name">${a.name[lang]}</span><span class="val">${a.val}</span></div>
+      <div class="meter"><div style="width:${a.val}%;"></div></div>
+      <div class="gloss">${a.gloss[lang]}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 5 — PERSPECTIVES ════════════════════════ */
+let curPersp = 'bio';
+function renderPerspectives(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('persp-tabs').innerHTML = PERSPECTIVES.map(p=>
+    `<button class="persp-tab ${p.id===curPersp?'active':''}" data-id="${p.id}">${p.name[lang]}</button>`).join('');
+  document.querySelectorAll('.persp-tab').forEach(b=>b.onclick=()=>{ curPersp = b.dataset.id; renderPerspectives(); renderPerspCard(curPersp); });
+}
+function renderPerspCard(id){
+  const lang = isZh()?'zh':'en';
+  const p = PERSPECTIVES.find(x=>x.id===id);
+  document.getElementById('persp-card').innerHTML = `
+    <div class="lens">${p.name[lang]} ${lang==='zh'?'镜头':'LENS'}</div>
+    <h3>${p.title[lang]}</h3>
+    <div class="body">${p.body[lang]}</div>
+    <div class="closing">"${p.closing[lang]}"</div>
+    <div class="credits">${p.credits[lang]}</div>
+  `;
+}
+
+/* ════════════════════════ INIT ════════════════════════ */
+chapters = PRESETS[0].chapters.map(c=>({...c}));
+applyLang(localStorage.getItem('me-lang') || 'en');
+
+const io = new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.section-head, .narr-stage, .val-stage, .pat-stage, .score-stage, .persp-stage').forEach(el=>{
+  el.classList.add('fadeup'); io.observe(el);
+});
+</script>
+</body>
+</html>
