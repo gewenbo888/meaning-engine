@@ -1,0 +1,14 @@
+{
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    {
+      "src": "^/$",
+      "has": [{"type":"query","key":"lang","value":"zh"}],
+      "dest": "/zh",
+      "override": true
+    }
+  ]
+}

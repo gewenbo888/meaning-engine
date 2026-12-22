@@ -1,0 +1,24 @@
+# Meaning Engine · 意义引擎
+
+> A bilingual Psyverse web application for reflecting on experiences and personal values. It runs in the browser. The reader decides which interpretation fits.
+> Psyverse 的双语叙事与价值探索工具。计算在浏览器中完成，经历的意义由本人判断。
+
+## Reading and using the tool
+
+- [Meaning Engine](https://meaning.psyverse.fun/): Write your own chapters or work with a separate fictional example. Choose up to five of sixteen values. Patterns count chapter labels and selected words.
+- [How the narrative score works](https://meaning.psyverse.fun/#method): The total weights coherence at 30%, significance at 25%, direction at 20% and fit at 25%. The result describes exercise inputs. It cannot establish the value of a life.
+- [After Dinner](https://meaning.psyverse.fun/#after-dinner): Three readings of the same fictional phone call through biology, sociology and philosophy.
+- [Draft privacy](https://meaning.psyverse.fun/#privacy): Tab storage is optional. Entries and scores are not sent to the server.
+
+## 中文阅读与引用
+
+- [意义引擎](https://meaning.psyverse.fun/zh) · 从自己的经历或独立虚构示例出发，在十六个词中最多选五个，观察重复出现的标签和词语。
+- [叙事分数的计算方法](https://meaning.psyverse.fun/zh#method) · 连贯性占 30%，重要性占 25%，方向占 20%，契合占 25%。读数随章节和标注变化，不能衡量人生价值。
+- [晚饭以后](https://meaning.psyverse.fun/zh#after-dinner) · 从生物学、社会学和哲学三个视角重读一通虚构的家庭电话。
+- [草稿与隐私](https://meaning.psyverse.fun/zh#privacy) · 可关闭标签页暂存。个人原话和读数不会上传。
+
+## Related pages
+
+- [AI for Sovereignty · 个人主权](https://sovereignty.psyverse.fun/): The companion essay asks who decides what to pursue.
+- [Psyverse](https://psyverse.fun/): Project home.
+- [Source code](https://github.com/gewenbo888/meaning-engine): Public implementation and release instructions.
